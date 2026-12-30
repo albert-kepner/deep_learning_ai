@@ -1,7 +1,12 @@
 import { serve } from '@hono/node-server'
-import { app } from './app.js'
-import { resolvePort } from './config.js'
+import { createApp } from './app.js'
+import { resolveDatabasePath, resolvePort } from './config.js'
+import { openDatabase } from './db/database.js'
+import { seedAgents } from './db/seed.js'
 
-serve({ fetch: app.fetch, port: resolvePort() }, (info) => {
+const db = openDatabase(resolveDatabasePath())
+seedAgents(db)
+
+serve({ fetch: createApp({ db }).fetch, port: resolvePort() }, (info) => {
   console.log(`AgentClinic is open at http://localhost:${info.port}`)
 })

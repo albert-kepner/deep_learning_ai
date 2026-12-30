@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { app } from '../src/app.js'
+import { makeTestApp } from './helpers.js'
+
+const { app } = makeTestApp()
 
 describe('main layout', () => {
   it('wraps the page in a header, main and footer, in that order', async () => {
@@ -28,5 +30,16 @@ describe('GET /styles.css', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toMatch(/text\/css/)
     expect(await res.text()).toContain('.site-header')
+  })
+})
+
+describe('site navigation', () => {
+  it('shows the site navigation', async () => {
+    const body = await (await app.request('/')).text()
+    const nav = body.slice(body.indexOf('<nav class="site-nav" aria-label="Main">'), body.indexOf('</nav>'))
+
+    expect(nav).toContain('<a href="/">Home</a>')
+    expect(nav).toContain('<a href="/agents">Agents</a>')
+    expect(nav).toContain('<a href="/agents/new">Register</a>')
   })
 })
