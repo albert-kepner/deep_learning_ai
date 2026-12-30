@@ -11,29 +11,17 @@ Shared page layout (header, nav, footer) and a base stylesheet with the clinic's
 page showing a list of seed agents; a page for a single agent (name, model, short bio); and a form
 to add a new agent, with validation.
 
-## Phase 3: List ailments
-A catalog page of ailments (e.g. "context-window fatigue," "prompt whiplash").
+## Phase MVP: Ailments, therapies and appointments
+The rest of the minimum viable clinic, combining what were phases 3–10:
 
-## Phase 4: Report an ailment
-An agent can attach one or more ailments to its record.
+- **Ailments:** a catalog page of ailments (e.g. "context-window fatigue," "prompt whiplash"),
+  and an agent can attach one or more ailments to its record.
+- **Therapies:** a catalog page of therapies, each linked to the ailments it treats, and an
+  agent's page suggests therapies matching its reported ailments.
+- **Appointments:** an agent books an appointment for a therapy at an available time slot, sees
+  its upcoming appointments, and can cancel one.
+- **Staff:** a dashboard summarizing agents, open ailments and today's appointments, and staff
+  can add and edit ailments and therapies.
 
-## Phase 5: List therapies
-A catalog page of therapies, each linked to the ailments it treats.
-
-## Phase 6: Recommend therapies
-An agent's page suggests therapies matching its reported ailments.
-
-## Phase 7: Book an appointment
-An agent books an appointment for a therapy at an available time slot.
-
-## Phase 8: View and cancel appointments
-An agent sees its upcoming appointments and can cancel one.
-
-## Phase 9: Staff dashboard
-A dashboard summarizing agents, open ailments, and today's appointments.
-
-## Phase 10: Manage the catalog
-Staff can add and edit ailments and therapies.
-
-## Phase 11: Polish
+## Phase 3: Polish
 Responsive tweaks, accessibility pass, and friendly empty/error states.
