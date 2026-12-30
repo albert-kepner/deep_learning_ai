@@ -4,11 +4,24 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "validate": "npm run typecheck && npm test"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.7"
+  },
   "devDependencies": {
-    "typescript": "^5.5.3"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^5.5.3",
+    "vitest": "^5.1.2"
   },
-  "private": true
+  "private": true,
+  "type": "module"
 }

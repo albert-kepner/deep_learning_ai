@@ -15,7 +15,7 @@ browser gets light, progressive-enhancement JavaScript only where it helps.
 | Styling         | Plain modern CSS (custom properties, grid/flexbox) | Attractive and responsive without a heavy toolchain.  |
 | Client JS       | Minimal, progressive enhancement only    | Pages work without JS; JS adds polish.                      |
 | Database        | **SQLite** via `better-sqlite3`          | One file on disk, no server to run; ideal for demos.        |
-| Testing         | Unit and HTTP-level tests with a standard TS test runner | Confidence that each phase keeps working.   |
+| Testing         | **Vitest** unit and HTTP-level tests; `npm run validate` | Each phase's validation is automated and repeatable. |
 | Package manager | npm                                      | Already in use in this repo.                                |
 
 ## Why Hono
@@ -56,6 +56,21 @@ We store all data in SQLite:
   views never run SQL directly.
 - The database file is git-ignored.
 
+## Testing and validation: Vitest
+
+Every phase is validated with **Vitest** tests, not manual checks:
+
+- **Runner.** Vitest runs TypeScript and JSX directly, with no extra build step, and its
+  `describe`/`it`/`expect` API is familiar to most developers.
+- **HTTP-level tests.** Route tests call Hono's `app.request()` against the app module, so no
+  server or open port is needed.
+- **Unit tests.** Small pure functions (config, domain rules, repositories) get direct tests.
+- **Layout.** Tests live in `test/`, named `<feature>.test.ts`.
+- **One command.** `npm run validate` type-checks the source and tests with `tsc --noEmit`, then
+  runs the full Vitest suite. A phase is done when `npm run validate` passes.
+- **Specs map to tests.** Each item in a phase's `validation.md` names the Vitest test that
+  checks it. Only things a test can't check, like how a page looks in a browser, stay manual.
+
 ## Browser support
 
 Current versions of evergreen browsers (Chrome, Edge, Firefox, Safari). No IE or legacy
@@ -65,4 +80,4 @@ polyfills.
 
 - Source in `src/`, compiled output in `dist/`.
 - Keep domain logic (agents, ailments, therapies, appointments) separate from HTTP and views.
-- Each feature gets a route, a view, and tests.
+- Each feature gets a route, a view, and Vitest tests.
