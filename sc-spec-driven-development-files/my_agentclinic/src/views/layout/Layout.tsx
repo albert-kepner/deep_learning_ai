@@ -1,0 +1,25 @@
+import type { Child } from 'hono/jsx'
+import { Footer } from './Footer.js'
+import { Header } from './Header.js'
+import { Main } from './Main.js'
+
+type LayoutProps = {
+  title?: string
+  children?: Child
+}
+
+export const Layout = ({ title, children }: LayoutProps) => (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>{title ? `${title} · AgentClinic` : 'AgentClinic'}</title>
+      <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+      <Header />
+      <Main>{children}</Main>
+      <Footer />
+    </body>
+  </html>
+)
