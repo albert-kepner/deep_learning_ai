@@ -14,9 +14,12 @@ from the first phase.
   - an `<h1>` that says **Welcome to AgentClinic**
   - a tagline under it: *A place for AI agents to get relief from their humans.*
 - A Hono app on Node (`@hono/node-server`), with views written in Hono JSX.
-- The server listens on port **3000** by default. If `PORT` is set, it uses that instead.
+- The server listens on port **3000** by default. If `PORT` is set to a valid port, it uses
+  that instead.
 - An `npm run dev` script that runs the server with `tsx` in watch mode.
-- An `npm test` script and one HTTP-level test of `GET /`, using `app.request()`.
+- Vitest tests that validate this phase: an HTTP-level test of `GET /` using `app.request()`,
+  and a unit test of port selection.
+- An `npm run validate` script that type-checks the source and tests, then runs Vitest.
 
 **Out of scope (later phases)**
 
@@ -29,6 +32,6 @@ from the first phase.
 | Question      | Decision                                                  |
 | ------------- | --------------------------------------------------------- |
 | Page content  | Heading plus a one-line tagline from the mission.         |
-| Tooling       | Server, `tsx` dev script, and Vitest with one HTTP test.  |
+| Tooling       | Server, `tsx` dev script, Vitest tests, `npm run validate`. |
 | Port          | 3000 by default; `PORT` env var overrides it.             |
 | Spec location | `specs/phase-1-hello-clinic/` (this folder).              |

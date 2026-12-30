@@ -1,8 +1,7 @@
 import { serve } from '@hono/node-server'
 import { app } from './app.js'
+import { resolvePort } from './config.js'
 
-const port = Number(process.env.PORT) || 3000
-
-serve({ fetch: app.fetch, port }, (info) => {
+serve({ fetch: app.fetch, port: resolvePort() }, (info) => {
   console.log(`AgentClinic is open at http://localhost:${info.port}`)
 })
