@@ -28,7 +28,7 @@ from the first phase.
 **Out of scope (later phases)**
 
 - Navigation links, and the full clinic look and feel (Phase 2).
-- SQLite, migrations and seed data (first needed in Phase 3).
+- SQLite, migrations and seed data (first needed in Phase 2).
 - Any other routes.
 
 ## Decisions
