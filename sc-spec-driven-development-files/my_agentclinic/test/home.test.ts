@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { app } from '../src/app.js'
+import { makeTestApp } from './helpers.js'
+
+const { app } = makeTestApp()
 
 describe('GET /', () => {
   it('serves the welcome page', async () => {
