@@ -86,7 +86,8 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -240,4 +241,221 @@ textarea:focus-visible {
   margin: 0;
   color: var(--color-error);
   font-size: 0.875rem;
+}
+
+.form select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+/* Checkbox groups */
+
+.form__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.75rem var(--space) var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}
+
+.form__fieldset legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.form__fieldset[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-row input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.form .checkbox-row label {
+  font-weight: 400;
+}
+
+/* Buttons: secondary and inline forms */
+
+.button--secondary {
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.button--secondary:hover {
+  background: var(--color-bg);
+  color: var(--color-primary-dark);
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Catalog cards (ailments, therapies, suggestions) */
+
+.catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space);
+  margin: var(--space) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}
+
+.catalog-card__name {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-text);
+}
+
+.catalog-card__description {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.catalog-card__treats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.catalog-card .button,
+.catalog-card__edit {
+  margin-top: auto;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #e3f1f3;
+  color: var(--color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Agent page sections */
+
+.section {
+  margin-top: calc(var(--space) * 2);
+}
+
+.section h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary-dark);
+  font-size: 1.25rem;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--space);
+  padding: 0.6rem var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}
+
+.report-form {
+  margin-top: var(--space);
+}
+
+/* Staff dashboard */
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}
+
+.stat-tile__value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary-dark);
+}
+
+.stat-tile__label {
+  color: var(--color-muted);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.data-table th {
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-weight: 600;
 }

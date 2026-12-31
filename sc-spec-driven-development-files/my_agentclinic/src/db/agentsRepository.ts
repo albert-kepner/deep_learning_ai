@@ -37,3 +37,8 @@ export function createAgent(db: Database, input: AgentInput): Agent {
 export function countAgents(db: Database): number {
   return (db.prepare('SELECT COUNT(*) AS n FROM agents').get() as { n: number }).n
 }
+
+export function findAgentByName(db: Database, name: string): Agent | undefined {
+  const row = db.prepare(`SELECT ${columns} FROM agents WHERE name = ? COLLATE NOCASE`).get(name) as AgentRow | undefined
+  return row && toAgent(row)
+}
