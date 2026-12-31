@@ -1,0 +1,12 @@
+CREATE TABLE therapies (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  description TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE therapy_ailments (
+  therapy_id INTEGER NOT NULL REFERENCES therapies(id) ON DELETE CASCADE,
+  ailment_id INTEGER NOT NULL REFERENCES ailments(id) ON DELETE CASCADE,
+  PRIMARY KEY (therapy_id, ailment_id)
+);

@@ -53,10 +53,10 @@ and every page shares a layout with site navigation.
 **Out of scope (later phases)**
 
 - Editing or deleting agents.
-- Ailments, therapies, appointments and the staff dashboard (Phases 3–10).
+- Ailments, therapies, appointments and the staff dashboard (Phase MVP).
 - Pagination, search and client-side JavaScript.
 - Highlighting the current page in the nav, and the full responsive and accessibility pass
-  (Phase 11).
+  (Phase 3: Polish).
 
 ## Decisions
 
